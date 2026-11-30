@@ -47,7 +47,7 @@ namespace Packaging.Targets.IO
             }
 
             var libraryPath = Path.GetDirectoryName(typeof(NativeMethods).GetTypeInfo().Assembly.Location);
-            var lzmaWindowsPath = Path.GetFullPath(Path.Combine(libraryPath, "../../runtimes/win7-x64/native/lzma.dll"));
+            var lzmaWindowsPath = Path.GetFullPath(Path.Combine(libraryPath, "../../runtimes/win-x64/native/lzma.dll"));
 
             IntPtr library = FunctionLoader.LoadNativeLibrary(
                 new string[] { lzmaWindowsPath, "lzma.dll" }, // lzma.dll is used when running unit tests.

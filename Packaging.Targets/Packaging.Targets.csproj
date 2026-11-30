@@ -48,11 +48,11 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <None Include="runtimes\win7-x64\native\lzma.dll">
+    <None Include="runtimes\win-x64\native\lzma.dll">
       <Pack>true</Pack>
-      <PackagePath>runtimes\win7-x64\native\</PackagePath>
+      <PackagePath>runtimes\win-x64\native\</PackagePath>
     </None>
-    <None Include="runtimes\win7-x64\native\lzma.dll" Link="lzma.dll">
+    <None Include="runtimes\win-x64\native\lzma.dll" Link="lzma.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
