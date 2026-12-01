@@ -213,15 +213,16 @@ namespace Packaging.Targets.Tests.Rpm
                     Assert.Equal(originalData, data);
                 }
 
-                var krgen = PgpSigner.GenerateKeyRingGenerator("dotnet", "dotnet");
-                var secretKeyRing = krgen.GenerateSecretKeyRing();
-                var privateKey = secretKeyRing.GetSecretKey().ExtractPrivateKey("dotnet".ToCharArray());
+                // Use the fixture signatures so their variable-length encoding matches the reference package.
+                var signer = new DummySigner();
+                signer.Add("D72D1E8A9326431472A1E39E1B7916AD07CCC31B", File.ReadAllBytes("Rpm/RpmSigTag_Rsa.bin"));
+                signer.Add("A0A33779FBBED565A15FA85BAFBD1473E00F1257", File.ReadAllBytes("Rpm/RpmSigTag_Pgp.bin"));
 
                 using (var payload = RpmPayloadReader.GetCompressedPayloadStream(originalPackage))
                 {
                     // Header should be OK now (see previous test), so now get the signature block and the
                     // trailer
-                    creator.CalculateSignature(package, privateKey, payload);
+                    creator.CalculateSignature(package, signer, payload);
                     creator.CalculateSignatureOffsets(package);
 
                     foreach (var record in originalPackage.Signature.Records)
