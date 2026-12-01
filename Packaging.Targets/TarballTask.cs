@@ -27,11 +27,11 @@ namespace Packaging.Targets
 
         public override bool Execute()
         {
-            this.Log.LogMessage(MessageImportance.Normal, "Creating tarball '{0}' from folder '{1}'", this.TarballPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Creating tarball '{0}' from folder '{1}'", this.TarballPath, this.PublishDir);
 
             this.CreateLinuxTarball();
 
-            this.Log.LogMessage(MessageImportance.Normal, "Created tarball '{0}' from folder '{1}'", this.TarballPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Created tarball '{0}' from folder '{1}'", this.TarballPath, this.PublishDir);
             return true;
         }
 

@@ -23,11 +23,11 @@ namespace Packaging.Targets
 
         public override bool Execute()
         {
-            this.Log.LogMessage(MessageImportance.Normal, "Creating zip archive '{0}' from folder '{1}'", this.ZipPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Creating zip archive '{0}' from folder '{1}'", this.ZipPath, this.PublishDir);
 
             this.CreateWindowsTarball();
 
-            this.Log.LogMessage(MessageImportance.Normal, "Created zip archive '{0}' from folder '{1}'", this.ZipPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Created zip archive '{0}' from folder '{1}'", this.ZipPath, this.PublishDir);
             return true;
         }
 

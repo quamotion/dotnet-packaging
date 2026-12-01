@@ -114,8 +114,6 @@
       <RpmDotNetDependency Remove="@(RpmDotNetDependency)"/>
     </ItemGroup>    
 
-    <Message Text="Creating RPM package $(RpmPath)" Importance="high"/>
-
     <MakeDir Directories="$(PackageDir)"/>
     
     <RpmTask PublishDir="$(PublishDir)"
@@ -255,8 +253,6 @@
       <TarballPrefix Condition="'$(TarballPrefix)' == ''">.</TarballPrefix>
     </PropertyGroup>
 
-    <Message Text="Creating tarball $(TarballPath)" Importance="high"/>
-
     <MakeDir Directories="$(PackageDir)"/>
     
     <TarballTask PublishDir="$(PublishDir)"
@@ -269,8 +265,6 @@
     <PropertyGroup>
       <ZipPath Condition="'$(ZipPath)' == ''">$(PackagePath).zip</ZipPath>
     </PropertyGroup>
-
-    <Message Text="Creating zip package $(ZipPath)" Importance="high"/>
 
     <MakeDir Directories="$(PackageDir)"/>
     

@@ -257,7 +257,7 @@ namespace Packaging.Targets
 
         public override bool Execute()
         {
-            this.Log.LogMessage(MessageImportance.Normal, "Creating RPM package '{0}' from folder '{1}'", this.RpmPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Creating RPM package '{0}' from folder '{1}'", this.RpmPath, this.PublishDir);
 
             var krgen = PgpSigner.GenerateKeyRingGenerator("dotnet", "dotnet");
             var secretKeyRing = krgen.GenerateSecretKeyRing();
@@ -333,7 +333,7 @@ namespace Packaging.Targets
                     targetStream);
             }
 
-            this.Log.LogMessage(MessageImportance.Normal, "Created RPM package '{0}' from folder '{1}'", this.RpmPath, this.PublishDir);
+            this.Log.LogMessage(MessageImportance.High, "Created RPM package '{0}' from folder '{1}'", this.RpmPath, this.PublishDir);
             return true;
         }
 
